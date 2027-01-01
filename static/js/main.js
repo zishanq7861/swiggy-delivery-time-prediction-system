@@ -38,7 +38,14 @@ document.getElementById('predictionForm').addEventListener('submit', async (e) =
       body: JSON.stringify(data),
     });
 
-    if (!response.ok) throw new Error('API_ERROR');
+    if (!response.ok) {
+      let errorMsg = 'Please verify your input values.';
+      try {
+        const errData = await response.json();
+        if (errData.detail) errorMsg = errData.detail;
+      } catch (_) {}
+      throw new Error(errorMsg);
+    }
 
     const result = await response.json();
 
@@ -62,7 +69,7 @@ document.getElementById('predictionForm').addEventListener('submit', async (e) =
 
   } catch (error) {
     console.error('Core Engine Error:', error);
-    alert('Critical Engine Error: Please verify input telemetry data.');
+    alert(error.message || 'Critical Engine Error: Please verify input telemetry data.');
   } finally {
     submitBtn.style.pointerEvents = 'auto';
     btnText.style.opacity = '1';

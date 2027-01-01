@@ -11,7 +11,7 @@ dvc-s3
 python-dotenv
 lightgbm
 xgboost
-dagshub
+wandb
 pytest
 scipy
 fastapi

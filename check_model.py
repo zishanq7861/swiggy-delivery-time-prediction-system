@@ -1,13 +1,17 @@
-import mlflow
-from mlflow import MlflowClient
+import json
+from pathlib import Path
+import wandb
 
-tracking_uri = "https://dagshub.com/quamrl-hoda/swiggy-delivery-time-prediction-system.mlflow"
-mlflow.set_tracking_uri(tracking_uri)
-client = MlflowClient(tracking_uri=tracking_uri)
+run_info_path = Path(__file__).parent / "run_information.json"
+with open(run_info_path) as f:
+    run_info = json.load(f)
 
-try:
-    versions = client.get_latest_versions(name="model", stages=["Staging", "Production"])
-    for v in versions:
-        print(f"Name: {v.name}, Version: {v.version}, Stage: {v.current_stage}")
-except Exception as e:
-    print(f"Error: {e}")
+base_path = run_info["artifact_path"].split(":")[0]
+api = wandb.Api()
+
+for alias in ["staging", "production"]:
+    try:
+        artifact = api.artifact(f"{base_path}:{alias}", type="model")
+        print(f"Name: {artifact.name}, Version: {artifact.version}, Alias: {alias}")
+    except Exception as e:
+        print(f"No model found for alias '{alias}': {e}")

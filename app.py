@@ -1,39 +1,26 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
+from typing import Union
 from sklearn.pipeline import Pipeline
 import uvicorn
 import pandas as pd
-import mlflow
 import json
 import joblib
 import os
-from mlflow import MlflowClient
 from sklearn import set_config
 from scripts.data_clean_utils import perform_data_cleaning
 
 # set the output as pandas
 set_config(transform_output='pandas')
 
-# initialize dagshub
-import dagshub
-import mlflow.client
-
-dagshub.init(repo_owner='quamrl-hoda', 
-             repo_name='swiggy-delivery-time-prediction-system', 
-             mlflow=True)
-
-
-# set the mlflow tracking server
-mlflow.set_tracking_uri("https://dagshub.com/quamrl-hoda/swiggy-delivery-time-prediction-system.mlflow")
-
 
 class Data(BaseModel):  
     ID: str
     Delivery_person_ID: str
-    Delivery_person_Age: str
-    Delivery_person_Ratings: str
+    Delivery_person_Age: Union[int, float, str]
+    Delivery_person_Ratings: Union[float, int, str]
     Restaurant_latitude: float
     Restaurant_longitude: float
     Delivery_location_latitude: float
@@ -43,64 +30,54 @@ class Data(BaseModel):
     Time_Order_picked: str
     Weatherconditions: str
     Road_traffic_density: str
-    Vehicle_condition: int
+    Vehicle_condition: Union[int, str]
     Type_of_order: str
     Type_of_vehicle: str
-    multiple_deliveries: str
+    multiple_deliveries: Union[int, float, str]
     Festival: str
     City: str
 
 
-    
-    
 def load_model_information(file_path):
     with open(file_path) as f:
         run_info = json.load(f)
-        
     return run_info
 
 
 def load_transformer(transformer_path):
-    transformer = joblib.load(transformer_path)
-    return transformer
-
+    return joblib.load(transformer_path)
 
 
 # columns to preprocess in data
-num_cols = ["age",
-            "ratings",
-            "pickup_time_minutes",
-            "distance"]
+num_cols = ["age", "ratings", "pickup_time_minutes", "distance"]
 
-nominal_cat_cols = ['weather',
-                    'type_of_order',
-                    'type_of_vehicle',
-                    "festival",
-                    "city_type",
-                    "is_weekend",
-                    "order_time_of_day"]
+nominal_cat_cols = [
+    'weather',
+    'type_of_order',
+    'type_of_vehicle',
+    "festival",
+    "city_type",
+    "is_weekend",
+    "order_time_of_day"
+]
 
-ordinal_cat_cols = ["traffic","distance_type"]
+ordinal_cat_cols = ["traffic", "distance_type"]
 
-#mlflow client
-client = MlflowClient()
+# load model metadata (if run_information.json exists)
+if os.path.exists("run_information.json"):
+    model_name = load_model_information("run_information.json").get('model_name', 'stacking_regressor')
+else:
+    model_name = "stacking_regressor"
 
-# load the model info to get the model name
-model_name = load_model_information("run_information.json")['model_name']
+stage = "Production"
 
-# stage of the model
-stage = "Staging"
+# load the trained model locally (no DagsHub needed)
+model_path = "models/model.joblib"
+if not os.path.exists(model_path):
+    model_path = "models/stacking_regressor.joblib"
 
-# get the latest model version
-# latest_model_ver = client.get_latest_versions(name=model_name,stages=[stage])
-# print(f"Latest model in production is version {latest_model_ver[0].version}")
-
-# load model path
-model_path = f"models:/{model_name}/{stage}"
-
-# load the latest model from model registry
-model = mlflow.sklearn.load_model(model_path)
-print("Model loaded successfully from DagsHub. Server is starting...")
+model = joblib.load(model_path)
+print(f"Model loaded successfully from {model_path}. Server is starting...")
 
 # load the preprocessor
 preprocessor_path = "models/preprocessor.joblib"
@@ -108,8 +85,8 @@ preprocessor = load_transformer(preprocessor_path)
 
 # build the model pipeline
 model_pipe = Pipeline(steps=[
-    ('preprocess',preprocessor),
-    ("regressor",model)
+    ('preprocess', preprocessor),
+    ('regressor', model)
 ])
 
 # create the app
@@ -125,45 +102,56 @@ templates = Jinja2Templates(directory="templates")
 # create the home endpoint
 @app.get(path="/")
 def home(request: Request):
-    return templates.TemplateResponse("home.html", {
-        "request": request,
-        "model_name": model_name,
-        "stage": stage
-    })
+    return templates.TemplateResponse(
+        request=request,
+        name="home.html",
+        context={
+            "model_name": model_name,
+            "stage": stage
+        }
+    )
 
 # create the predict endpoint
 @app.post(path="/predict")
 def do_predictions(data: Data):
     pred_data = pd.DataFrame(
-        { 'ID': data.ID,
-        'Delivery_person_ID': data.Delivery_person_ID,
-        'Delivery_person_Age': data.Delivery_person_Age,
-        'Delivery_person_Ratings': data.Delivery_person_Ratings,
-        'Restaurant_latitude': data.Restaurant_latitude,
-        'Restaurant_longitude': data.Restaurant_longitude,
-        'Delivery_location_latitude': data.Delivery_location_latitude,
-        'Delivery_location_longitude': data.Delivery_location_longitude,
-        'Order_Date': data.Order_Date,
-        'Time_Orderd': data.Time_Orderd,
-        'Time_Order_picked': data.Time_Order_picked,
-        'Weatherconditions': data.Weatherconditions,
-        'Road_traffic_density': data.Road_traffic_density,
-        'Vehicle_condition': data.Vehicle_condition,
-        'Type_of_order': data.Type_of_order,
-        'Type_of_vehicle': data.Type_of_vehicle,
-        'multiple_deliveries': data.multiple_deliveries,
-        'Festival': data.Festival,
-        'City': data.City
-        },index=[0]
-        
+        {
+            'ID': data.ID,
+            'Delivery_person_ID': data.Delivery_person_ID,
+            'Delivery_person_Age': str(data.Delivery_person_Age),
+            'Delivery_person_Ratings': str(data.Delivery_person_Ratings),
+            'Restaurant_latitude': data.Restaurant_latitude,
+            'Restaurant_longitude': data.Restaurant_longitude,
+            'Delivery_location_latitude': data.Delivery_location_latitude,
+            'Delivery_location_longitude': data.Delivery_location_longitude,
+            'Order_Date': data.Order_Date,
+            'Time_Orderd': data.Time_Orderd,
+            'Time_Order_picked': data.Time_Order_picked,
+            'Weatherconditions': data.Weatherconditions,
+            'Road_traffic_density': data.Road_traffic_density,
+            'Vehicle_condition': int(data.Vehicle_condition),
+            'Type_of_order': data.Type_of_order,
+            'Type_of_vehicle': data.Type_of_vehicle,
+            'multiple_deliveries': str(data.multiple_deliveries),
+            'Festival': data.Festival,
+            'City': data.City
+        }, index=[0]
     )
     # clean the raw input data
     cleaned_data = perform_data_cleaning(pred_data)
+
+    # guard against empty dataframe if inputs are out of valid range
+    if cleaned_data.empty:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid input values (e.g. restaurant and customer coordinates are too far apart)."
+        )
+
     # get the predictions
     predictions = model_pipe.predict(cleaned_data)[0]
 
-    return predictions
-   
-   
+    return float(predictions)
+
+
 if __name__ == "__main__":
-    uvicorn.run(app="app:app",host="0.0.0.0",port=8000)
+    uvicorn.run(app="app:app", host="0.0.0.0", port=8000)

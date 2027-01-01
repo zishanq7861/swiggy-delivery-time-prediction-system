@@ -1,51 +1,37 @@
-import mlflow
-import dagshub
 import json
-from mlflow import MlflowClient
+from pathlib import Path
+import wandb
 
-import os
-from dagshub.auth import add_app_token
 
-# Try to get token from multiple common environment variables
-token = os.getenv("DAGSHUB_TOKEN") or os.getenv("DAGSHUB_USER_TOKEN")
-
-if token:
-    add_app_token(token)
-else:
-    print("WARNING: DagsHub token not found in environment variables.")
-
-dagshub.init(repo_owner='quamrl-hoda', 
-             repo_name='swiggy-delivery-time-prediction-system', 
-             mlflow=True)
-
-# set the mlflow tracking server
-mlflow.set_tracking_uri("https://dagshub.com/quamrl-hoda/swiggy-delivery-time-prediction-system.mlflow")
-
-def load_model_information(file_path):
+def load_model_information(file_path: Path):
     with open(file_path) as f:
         run_info = json.load(f)
-        
     return run_info
 
 
-# get model name
-model_name = load_model_information("run_information.json")["model_name"]
-stage = "Staging"
+if __name__ == "__main__":
+    # set the root path
+    root_path = Path(__file__).parent.parent
+    run_info = load_model_information(root_path / "run_information.json")
 
-# get the latest version from staging stage
-client = MlflowClient()
+    artifact_path = run_info["artifact_path"]
+    model_name = run_info["model_name"]
 
-# get the latest version of model in staging
-latest_versions = client.get_latest_versions(name=model_name,stages=[stage])
+    # replace ":latest" with ":staging" to fetch the staged model
+    base_path = artifact_path.split(":")[0]
+    staging_artifact_path = f"{base_path}:staging"
 
-latest_model_version_staging = latest_versions[0].version
+    api = wandb.Api()
 
-# promotion stage
-promotion_stage = "Production"
+    # fetch the latest model artifact in staging
+    artifact = api.artifact(staging_artifact_path, type="model")
 
-client.transition_model_version_stage(
-    name=model_name,
-    version=latest_model_version_staging,
-    stage=promotion_stage,
-    archive_existing_versions=True
-)
+    # promote it to "production" via alias
+    if "production" not in artifact.aliases:
+        artifact.aliases.append("production")
+        artifact.save()
+
+    print(
+        f"Model '{model_name}' (version {artifact.version}) "
+        "successfully promoted from 'staging' to 'production' in Weights & Biases!"
+    )
