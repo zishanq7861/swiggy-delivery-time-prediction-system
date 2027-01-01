@@ -1,12 +1,12 @@
 # 🚚 Swiggy Delivery Time Prediction System
-### End-to-End MLOps Project (DVC + MLflow + FastAPI + Docker + AWS)
+### End-to-End MLOps Project (DVC + Weights & Biases + FastAPI + Docker + AWS)
 
 ## Project Overview
 This project predicts **food delivery time** using Machine Learning and demonstrates a **complete end-to-end MLOps pipeline**.
 
 The system covers:
 - Data versioning and pipeline automation with **DVC**
-- Local experiment tracking & model registry with **MLflow**
+- Experiment tracking & model registry with **Weights & Biases (W&B)**
 - Model serving via **FastAPI**
 - Containerization using **Docker**
 - Cloud deployment on **AWS (ECR, EC2, CodeDeploy)**
@@ -39,8 +39,8 @@ To accurately predict food delivery time based on:
 | :--- | :--- |
 | Language | Python |
 | ML | Scikit-learn |
-| MLOps | DVC, MLflow |
-| Experiment Tracking | MLflow (Local) |
+| MLOps | DVC, Weights & Biases |
+| Experiment Tracking | Weights & Biases (W&B) |
 | Data Versioning | DVC |
 | API | FastAPI |
 | Containerization | Docker |
@@ -93,7 +93,7 @@ To accurately predict food delivery time based on:
     ├── params.yaml                    # Hyperparameters
     ├── Dockerfile                     # Docker image
     ├── requirements.txt
-    ├── run_information.json           # MLflow run metadata
+    ├── run_information.json           # Experiment run metadata
     └── README.md
 
 ## DVC Pipeline
@@ -110,37 +110,23 @@ To accurately predict food delivery time based on:
 | data_cleaning | Data cleaning & validation |
 | data_preprocessing | Feature engineering |
 | train | Model training |
-| evaluation | Model evaluation & MLflow logging |
-| model_registry | Register model in MLflow |
+| evaluation | Model evaluation & W&B logging |
+| model_registry | Register model in Weights & Biases |
 
-## MLflow Experiment Tracking (Local)
+## Experiment Tracking (Weights & Biases)
 
-### MLflow Features Used
+### W&B Features Used
 - Parameter logging
 - Metric tracking
-- Dataset tracking
 - Model artifacts
-- Model registry
-- Model versioning
-- Model staging
+- Model registry & versioning
 
-### Launch Local MLflow UI
-All experiments, parameters, metrics, and models are logged locally inside the `mlruns/` directory. To view the dashboard:
-
-    mlflow ui
-
-Then open in your browser:
-
-    http://localhost:5000
-
-### Logged to MLflow
+### Logged to Weights & Biases
 - Model parameters
 - Train & test metrics
 - Cross-validation metrics
-- Trained model
-- Preprocessor & transformers
-- Dataset inputs
-- Model signature
+- Trained model (`stacking_regressor.joblib`)
+- Preprocessor & power transformers
 
 ## FastAPI Inference Service
 
