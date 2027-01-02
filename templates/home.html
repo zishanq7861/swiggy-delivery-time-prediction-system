@@ -74,15 +74,15 @@
           <div class="grid-3">
             <div class="input-box">
               <label>Partner ID</label>
-              <input type="text" name="Delivery_person_ID" placeholder="BANGRES19DEL01" required>
+              <input type="text" name="Delivery_person_ID" value="BANGRES19DEL01" placeholder="BANGRES19DEL01" required>
             </div>
             <div class="input-box">
               <label>Partner Age</label>
-              <input type="number" min="18" max="65" name="Delivery_person_Age" placeholder="28" required>
+              <input type="number" min="18" max="65" name="Delivery_person_Age" value="28" placeholder="28" required>
             </div>
             <div class="input-box">
               <label>Rating (1–5)</label>
-              <input type="number" step="0.1" min="1" max="5" name="Delivery_person_Ratings" placeholder="4.8" required>
+              <input type="number" step="0.1" min="1" max="5" name="Delivery_person_Ratings" value="4.8" placeholder="4.8" required>
             </div>
           </div>
         </div>
@@ -93,8 +93,6 @@
             PREDICTION RESULT
           </div>
 
-
-      
           <div id="placeholderView">
             <div style="padding: 20px 0;">
               <i class="fas fa-shield-halved" style="font-size: 2.5rem; color: var(--border); margin-bottom: 15px;"></i>
@@ -110,16 +108,15 @@
               <div class="time-unit">MINUTES</div>
             </div>
 
-           <div class="stats-grid" style="margin-top: 15px;">
-  <div class="stat-item" style="padding: 10px;">
-    <span>MODEL R²</span>
-    <strong style="font-size: 0.85rem; color: #FFFFFF;">82.73%</strong>
-  </div>
-  <div class="stat-item" style="padding: 10px;">
-    <span>MODEL</span>
-    <strong style="font-size: 0.85rem; color: #FF6B00;">LightGBM</strong>
-  </div>
-</div>
+            <div class="stats-grid" style="margin-top: 15px;">
+              <div class="stat-item" style="padding: 10px;">
+                <span>MODEL R²</span>
+                <strong style="font-size: 0.85rem; color: #FFFFFF;">82.73%</strong>
+              </div>
+              <div class="stat-item" style="padding: 10px;">
+                <span>MODEL</span>
+                <strong style="font-size: 0.85rem; color: #FF6B00;">LightGBM</strong>
+              </div>
             </div>
           </div>
         </div>
@@ -135,11 +132,11 @@
           <div class="grid-3">
             <div class="input-box">
               <label>Order ID</label>
-              <input type="text" name="ID" placeholder="0x12b4" required>
+              <input type="text" name="ID" value="0x12b4" placeholder="0x12b4" required>
             </div>
             <div class="input-box">
               <label>Order Date</label>
-              <input type="text" name="Order_Date" placeholder="22-02-2026" required>
+              <input type="text" name="Order_Date" value="22-02-2026" placeholder="22-02-2026" required>
             </div>
             <div class="input-box">
               <label>Order Type</label>
@@ -154,11 +151,11 @@
           <div class="grid-2" style="margin-top: 20px;">
             <div class="input-box">
               <label>Order Time</label>
-              <input type="text" name="Time_Orderd" placeholder="18:30:00" required>
+              <input type="text" name="Time_Orderd" value="18:30:00" placeholder="18:30:00" required>
             </div>
             <div class="input-box">
               <label>Pickup Time</label>
-              <input type="text" name="Time_Order_picked" placeholder="18:45:00" required>
+              <input type="text" name="Time_Order_picked" value="18:45:00" placeholder="18:45:00" required>
             </div>
           </div>
         </div>
@@ -172,17 +169,15 @@
             <div class="input-box">
               <label>Restaurant Coordinates</label>
               <div style="display: flex; gap: 10px;">
-                <input style="flex: 1;" type="number" step="any" name="Restaurant_latitude" placeholder="Latitude (e.g. 12.9716)" required>
-                <input style="flex: 1;" type="number" step="any" name="Restaurant_longitude" placeholder="Longitude (e.g. 77.5946)" required>
+                <input style="flex: 1;" type="number" step="any" name="Restaurant_latitude" value="12.9716" placeholder="Latitude (e.g. 12.9716)" required>
+                <input style="flex: 1;" type="number" step="any" name="Restaurant_longitude" value="77.5946" placeholder="Longitude (e.g. 77.5946)" required>
               </div>
             </div>
             <div class="input-box">
               <label>Customer Location</label>
               <div style="display: flex; gap: 10px;">
-                <input style="flex: 1;" type="number" step="any" name="Delivery_location_latitude" placeholder="Latitude (e.g. 12.9352)"
-                  required>
-                <input style="flex: 1;" type="number" step="any" name="Delivery_location_longitude" placeholder="Longitude (e.g. 77.6245)"
-                  required>
+                <input style="flex: 1;" type="number" step="any" name="Delivery_location_latitude" value="12.9352" placeholder="Latitude (e.g. 12.9352)" required>
+                <input style="flex: 1;" type="number" step="any" name="Delivery_location_longitude" value="77.6245" placeholder="Longitude (e.g. 77.6245)" required>
               </div>
             </div>
           </div>
@@ -196,10 +191,9 @@
               </select>
             </div>
             <div class="input-box">
-  <label>Active Deliveries</label>
-  <input type="number" min="0" max="3" name="multiple_deliveries" value="0" required>
-
-</div>
+              <label>Active Deliveries</label>
+              <input type="number" min="0" max="3" name="multiple_deliveries" value="0" required>
+            </div>
           </div>
         </div>
 
