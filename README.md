@@ -44,7 +44,7 @@ To accurately predict food delivery time based on:
 | Category | Tools |
 | :--- | :--- |
 | Language | Python |
-| ML | Scikit-learn |
+| ML | Scikit-learn, LightGBM |
 | MLOps | DVC, Weights & Biases |
 | Experiment Tracking | Weights & Biases (W&B) |
 | Data Versioning | DVC |
@@ -69,6 +69,7 @@ To accurately predict food delivery time based on:
     │   └── processed/                 # Final transformed data
     │
     ├── models/
+    │   ├── lgbm_model.joblib
     │   ├── model.joblib
     │   ├── preprocessor.joblib
     │   ├── power_transformer.joblib
