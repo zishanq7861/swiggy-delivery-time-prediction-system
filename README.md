@@ -29,8 +29,9 @@ To accurately predict food delivery time based on:
 ---
 
 ## Model Performance
-- **R² Score / Accuracy:** ~87%
-- **Model:** Stacking Regressor
+- **Test R² Score:** 82.78% (Stacking Regressor, 204.59 MB) | **82.73%** (LightGBM, 0.44 MB — deployed on Render)
+- **Test MAE:** 3.13 minutes (both models)
+- **Model:** Stacking Regressor (Random Forest + LightGBM) trained and tracked with W&B; lightweight LightGBM base estimator extracted for fast, low-memory serving within Render's 512 MB free tier.
 - **Evaluation Metrics:**
   - Mean Absolute Error (MAE)
   - R² Score
