@@ -107,9 +107,29 @@ def home(request: Request):
         }
     )
 
+
 # create the predict endpoint
 @app.post(path="/predict")
 def do_predictions(data: Data):
+    # validate time order (pickup cannot be before order time)
+    try:
+        t_order = pd.to_datetime(data.Time_Orderd, format="%H:%M:%S")
+        t_picked = pd.to_datetime(data.Time_Order_picked, format="%H:%M:%S")
+        diff_minutes = (t_picked - t_order).total_seconds() / 60
+        # Handle midnight rollover (e.g., ordered 23:50:00, picked 00:10:00)
+        if diff_minutes < -720:
+            diff_minutes += 1440
+        if diff_minutes < 0:
+            raise HTTPException(
+                status_code=400,
+                detail="Pickup time cannot be earlier than order time."
+            )
+    except ValueError:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid time format. Use HH:MM:SS (e.g. 19:00:00)."
+        )
+
     pred_data = pd.DataFrame(
         {
             'ID': data.ID,
