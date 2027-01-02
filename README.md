@@ -37,10 +37,10 @@ To accurately predict food delivery time based on:
   - R² Score
   - Cross-Validation MAE
 
-| Model | File Size | Test R² | Test MAE | Deployed? |
+| Model | File Size | Test R² | Test MAE | Where It's Used |
 | :--- | :--- | :--- | :--- | :--- |
-| Stacking Regressor (RF + LightGBM) | 204.59 MB | 82.78% | 3.13 min | Full pipeline (W&B / AWS) |
-| LightGBM (extracted base estimator) | **0.44 MB** | **82.73%** | **3.13 min** | **Render Free Tier (512 MB RAM)** |
+| Stacking Regressor (RF + LightGBM) | 204.59 MB | 82.78% | 3.13 min | Saved in W&B (AWS pipeline) |
+| LightGBM (extracted base estimator) | **0.44 MB** | **82.73%** | **3.13 min** | **Live on Render (Free Tier)** |
 
 ---
 
