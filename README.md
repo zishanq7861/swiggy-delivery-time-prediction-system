@@ -221,4 +221,8 @@ To accurately predict food delivery time based on:
 ---
 
 ## Author
+
 **Zishan Qureshi**
+- GitHub: [github.com/zishanq7861](https://github.com/zishanq7861)
+- LinkedIn: [linkedin.com/in/zishanq786](https://linkedin.com/in/zishanq786)
+- Live App: [Swiggy Delivery Time Predictor](https://swiggy-delivery-time-prediction-system.onrender.com)
