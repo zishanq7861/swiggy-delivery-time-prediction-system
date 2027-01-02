@@ -319,9 +319,10 @@
         </div>
 
         <p style="margin-top: 24px;">
-          The underlying model is a <strong>Stacking Regressor</strong> that combines multiple base learners to minimize
-          RMSE. Data is version-controlled via <strong>DVC</strong> and the training lifecycle is managed through
-          <strong>Weights & Biases</strong>.
+          The underlying model served here is a lightweight <strong>LightGBM</strong> estimator (0.44 MB,
+          <strong>82.73% Test R²</strong>, <strong>3.13 min MAE</strong>) extracted from the full
+          <strong>Stacking Regressor</strong> pipeline. Data is version-controlled via <strong>DVC</strong> and the
+          training lifecycle is managed through <strong>Weights &amp; Biases</strong>.
         </p>
 
         <a href="https://www.kaggle.com/datasets/saurabhbadole/zomato-delivery-operations-analytics-dataset"
