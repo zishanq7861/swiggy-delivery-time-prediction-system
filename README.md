@@ -2,9 +2,9 @@
 ### End-to-End MLOps Project (DVC + Weights & Biases + FastAPI + Docker + AWS)
 
 ## Live Demo
-- *Public App:* [Try it on Hugging Face Spaces](https://huggingface.co/spaces/<your-username>/swiggy-delivery-time-prediction-system)
+- *Public App:* [Try it on Render](https://swiggy-delivery-time-prediction-system.onrender.com/)
 
-*Note: The project is fully containerized with Docker and includes the AWS deployment pipeline (ECR, EC2, CodeDeploy, and GitHub Actions) in this repository. For the public live demo, the Docker image is deployed on Hugging Face Spaces (free tier, 16 GB RAM) to run the full Stacking Regressor model without ongoing cloud charges. (Since it runs on the free tier, the Space goes to sleep after inactivity and wakes up automatically on the first request.)*
+*Note: The project is fully containerized with Docker and includes the AWS deployment pipeline (ECR, EC2, CodeDeploy, and GitHub Actions) in this repository. For the public live demo, the Docker image is deployed on Render (free tier, 512 MB RAM) serving the extracted LightGBM base estimator (0.44 MB, 82.73% R²) to avoid ongoing cloud charges and stay within the memory limit. (Because it runs on Render's free tier, the instance spins down after inactivity and may take ~50 seconds to wake up on the first request.)*
 
 ## Project Overview
 This project predicts **food delivery time** using Machine Learning and demonstrates a **complete end-to-end MLOps pipeline**.
