@@ -71,17 +71,13 @@ else:
 
 stage = "Production"
 
-# load the trained model locally (no DagsHub needed)
-model_path = "models/model.joblib"
-if not os.path.exists(model_path):
-    model_path = "models/stacking_regressor.joblib"
-
+model_path = "models/lgbm_model.joblib"
 model = joblib.load(model_path)
 print(f"Model loaded successfully from {model_path}. Server is starting...")
 
-# load the preprocessor
-preprocessor_path = "models/preprocessor.joblib"
-preprocessor = load_transformer(preprocessor_path)
+# load the preprocessor and power transformer
+preprocessor = load_transformer("models/preprocessor.joblib")
+power_transformer = load_transformer("models/power_transformer.joblib")
 
 # build the model pipeline
 model_pipe = Pipeline(steps=[
@@ -147,8 +143,9 @@ def do_predictions(data: Data):
             detail="Invalid input values (e.g. restaurant and customer coordinates are too far apart)."
         )
 
-    # get the predictions
-    predictions = model_pipe.predict(cleaned_data)[0]
+    # get the predictions and convert back to actual minutes
+    pred_transformed = model_pipe.predict(cleaned_data)
+    predictions = power_transformer.inverse_transform(pred_transformed.reshape(-1, 1)).ravel()[0]
 
     return float(predictions)
 
