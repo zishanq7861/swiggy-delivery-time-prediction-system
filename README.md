@@ -4,7 +4,6 @@
 ## Live Demo
 - *Public App:* [Try it on Render](https://swiggy-delivery-time-prediction-system.onrender.com/)
 
-*Note: The project is fully containerized with Docker and includes the AWS deployment pipeline (ECR, EC2, CodeDeploy, and GitHub Actions) in this repository. For the public live demo, the Docker image is deployed on Render (free tier, 512 MB RAM) serving the extracted LightGBM base estimator (0.44 MB, 82.73% R²) to avoid ongoing cloud charges and stay within the memory limit. (Because it runs on Render's free tier, the instance spins down after inactivity and may take ~50 seconds to wake up on the first request.)*
 
 > **Note:** The project is fully containerized with Docker and includes the AWS deployment pipeline (ECR, EC2, CodeDeploy, and GitHub Actions) in this repository. For the public live demo, the Docker image is deployed on Render (free tier, 512 MB RAM) serving the extracted LightGBM base estimator (0.44 MB, 82.73% R²) to avoid ongoing cloud charges and stay within the memory limit. *(Because it runs on Render's free tier, the instance spins down after inactivity and may take ~50 seconds to wake up on the first request.)*
 
