@@ -263,60 +263,57 @@
     <section id="about" class="section-tile about-section" data-aos style="margin-top: 24px;">
       <div class="section-title">
         <i class="fas fa-network-wired"></i>
-        <h3>Data Intel & Model Architecture</h3>
+        <h3>How This Model Works</h3>
       </div>
       <div class="about-content">
         <p>
-          This system is built upon a dataset of over 45,000 delivery records, specifically optimized to predict the
-          <strong>Target Variable (Output)</strong>: <span style="color: #2ecc71; font-weight: 800;">Time_taken
-            (min)</span>.
+          This app is trained on over 45,000 past food delivery records to predict the
+          <strong>total delivery time</strong>: <span style="color: #2ecc71; font-weight: 800;">Time_taken (min)</span>.
         </p>
 
         <div class="target-variable-box">
-          <div class="target-title">MODEL OUTPUT (TARGET)</div>
-          <h2 style="color: white; font-size: 1.8rem; font-weight: 900; margin-bottom: 8px;">Delivery Latency</h2>
-          <p style="font-size: 0.8rem; color: var(--text-secondary);">Continuous numeric value representing total
-            duration from order pickup to customer drop-off.</p>
+          <div class="target-title">WHAT IT PREDICTS</div>
+          <h2 style="color: white; font-size: 1.8rem; font-weight: 900; margin-bottom: 8px;">Delivery Time (in Minutes)</h2>
+          <p style="font-size: 0.8rem; color: var(--text-secondary);">Estimated minutes from when the rider picks up the food to when it reaches your door.</p>
         </div>
 
-        <div style="margin-top: 30px; font-weight: 700; color: white; font-size: 0.9rem;">FEATURE TAXONOMY (INPUTS)
-        </div>
+        <div style="margin-top: 30px; font-weight: 700; color: white; font-size: 0.9rem;">WHAT INPUTS IT USES</div>
         <div class="data-grid">
           <div class="feature-card">
             <div class="feature-icon"><i class="fas fa-user-clock"></i></div>
             <div class="feature-info">
-              <h4>Personnel Metrics</h4>
-              <p>Age, ratings, and experience profile of the delivery courier.</p>
+              <h4>Rider Details</h4>
+              <p>The delivery partner's age, rating, and how many active orders they have.</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fas fa-map-pin"></i></div>
             <div class="feature-info">
-              <h4>Geo-Spatial Data</h4>
-              <p>Haversine calculated distance between restaurant and destination.</p>
+              <h4>Distance</h4>
+              <p>Straight-line distance between the restaurant and customer using GPS coordinates.</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fas fa-traffic-light"></i></div>
             <div class="feature-info">
-              <h4>Network Density</h4>
-              <p>Real-time traffic flow (Low, Medium, High, Jam) at time of order.</p>
+              <h4>Traffic</h4>
+              <p>Current road traffic level (Low, Medium, High, or Jam) when the order is placed.</p>
             </div>
           </div>
           <div class="feature-card">
             <div class="feature-icon"><i class="fas fa-wind"></i></div>
             <div class="feature-info">
-              <h4>Climate Inputs</h4>
-              <p>Atmospheric conditions like Fog, Stormy, or Sunny impact on mobility.</p>
+              <h4>Weather</h4>
+              <p>Weather conditions like Sunny, Fog, Windy, or Stormy that affect travel speed.</p>
             </div>
           </div>
         </div>
 
         <p style="margin-top: 24px;">
-          The underlying model served here is a lightweight <strong>LightGBM</strong> estimator (0.44 MB,
-          <strong>82.73% Test R²</strong>, <strong>3.13 min MAE</strong>) extracted from the full
-          <strong>Stacking Regressor</strong> pipeline. Data is version-controlled via <strong>DVC</strong> and the
-          training lifecycle is managed through <strong>Weights &amp; Biases</strong>.
+          The live app uses a lightweight <strong>LightGBM</strong> model (0.44 MB,
+          <strong>82.73% Test R²</strong>, <strong>3.13 min average error</strong>) extracted from the full
+          <strong>Stacking Regressor</strong> pipeline. Data is versioned with <strong>DVC</strong> and experiments are
+          tracked in <strong>Weights &amp; Biases</strong>.
         </p>
 
         <a href="https://www.kaggle.com/datasets/saurabhbadole/zomato-delivery-operations-analytics-dataset"
@@ -325,6 +322,9 @@
         </a>
       </div>
     </section>
+
+        
+
 
   </main>
 
